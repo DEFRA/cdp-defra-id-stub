@@ -193,6 +193,13 @@ Set the **DEFRA ID Client Secret** to `test_value`
 
 The stub responds to provider scopes of `defra-id` and `refresh_token`.
 
+### Sign-in parameters
+
+The `/authorize` endpoint takes two optional query parameters that Defra ID also supports:
+
+- `prompt=login` shows the sign-in page again, even when a user is already signed in to the stub, so another account can be picked
+- `forceReselection=true` shows the organisation picker again, even when the user has a single organisation
+
 ## Limitations
 
 ### Cross environment traffic

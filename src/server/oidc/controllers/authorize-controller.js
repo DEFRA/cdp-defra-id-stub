@@ -20,10 +20,15 @@ const authorizeController = {
     // Check for cached authenticated user in session (SSO behavior)
     const cachedUserEmail = request.yar.get('authenticated_user')
 
+    // Defra ID's prompt=login: the sign-in page is shown again, whatever is
+    // cached, so another account can be picked. The links on that page carry
+    // the request on with a user, which signs that account in.
+    const mustChooseUser = !cachedUserEmail || request.query.prompt === 'login'
+
     if (
       config.get('oidc.showLogin') &&
       request.query.user === undefined &&
-      !cachedUserEmail
+      mustChooseUser
     ) {
       const requestUrl = `${appBaseUrl}${request.path}${request.url.search}`
       request.logger.debug({ requestUrl }, 'No user, redirect to login page')
