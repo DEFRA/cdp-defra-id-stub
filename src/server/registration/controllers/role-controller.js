@@ -4,6 +4,7 @@ import Joi from 'joi'
 import { findRegistration } from '#server/registration/helpers/find-registration.js'
 import { findRelationship } from '#server/registration/helpers/find-relationships.js'
 import { updateRelationship } from '#server/registration/helpers/update-relationship.js'
+import { toRoleStatusCode } from '#server/registration/helpers/role-status.js'
 import { roleNameValidation } from '#server/registration/helpers/schemas/role-name-validation.js'
 import {
   relationshipPath,
@@ -63,7 +64,10 @@ const addRoleNameController = {
     }
 
     relationship.roleName = payload.roleName
-    relationship.roleStatus = payload.roleStatus
+    relationship.roleStatus =
+      payload.numericRoleStatus === 'true'
+        ? toRoleStatusCode(payload.roleStatus)
+        : payload.roleStatus
 
     await updateRelationship(
       userId,
@@ -171,6 +175,10 @@ const showAddRoleNameController = {
       relationshipId,
       roleName: formValues.roleName,
       roleStatus: formValues.roleStatus,
+      // Ticked by default. After a failed submit, keep what the user chose.
+      numericRoleStatus:
+        formValues.roleStatus === undefined ||
+        formValues.numericRoleStatus === 'true',
       action: roleNamePath(userId, relationshipId, redirectUri),
       relationshipLink: relationshipPath(userId, redirectUri),
       redirectUri,

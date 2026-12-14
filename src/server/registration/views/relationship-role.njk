@@ -1,4 +1,5 @@
 {% extends "layouts/page.njk" %}
+{% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
 
 {% block content %}
   {{ appHeading({
@@ -74,6 +75,21 @@
                   {
                      value: "offboarded",
                      text: "Offboarded"
+                  }
+               ]
+            }) }}
+
+            {{ govukCheckboxes({
+               idPrefix: "numericRoleStatus",
+               name: "numericRoleStatus",
+               items: [
+                  {
+                     value: "true",
+                     text: "Use the numeric status code, as DEFRA ID does",
+                     hint: {
+                        text: "For example 3, not complete, in the token's roles claim"
+                     },
+                     checked: numericRoleStatus
                   }
                ]
             }) }}

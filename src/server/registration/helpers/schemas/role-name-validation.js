@@ -6,6 +6,7 @@ const roleNameValidation = Joi.object({
   relationshipId: Joi.string().required(),
   roleName: Joi.string().required(),
   roleStatus: Joi.string().required(),
+  numericRoleStatus: Joi.string().valid('true').optional(),
   redirect_uri: Joi.string().uri().optional()
 })
 
