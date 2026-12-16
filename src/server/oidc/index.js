@@ -81,7 +81,7 @@ const oidc = {
           ...userInfoController
         },
         {
-          method: 'GET',
+          method: ['GET', 'POST'],
           path: `${oidcBasePath}/logout`,
           ...logoutController
         }
